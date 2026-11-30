@@ -708,7 +708,7 @@ function populateOverview() {
   setText("kpiMae", formatPct(stats.all.avgMaePct, true));
   setText("kpiActive", `${formatNumber(portfolio.avgActive, 1)} 笔`);
   setText("kpiMaxActive", formatInt(portfolio.maxActive));
-  setText("kpiDayWin", formatPct(portfolio.positiveDaysPct, false));
+  setText("kpiDayWin", formatPct(portfolio.holdingDayWinPct, false));
   setText("kpiDays", formatInt(portfolio.tradingDays));
   setText("distributionSampleTip", `${formatInt(stats.all.count)} 笔`);
   toneElement("kpiTotalReturn", portfolio.totalReturnPct);
