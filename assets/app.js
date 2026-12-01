@@ -1269,7 +1269,7 @@ function scoreOnlyHtml(score) {
 
 function positionContextHtml(row) {
   const weight = Number(row.holdingWeightPct ?? row.weightPct);
-  if (row.changeType === "sell") {
+  if (row.changeType === "sell" && !row.isHolding) {
     return `
       <span class="price-pair">
         <strong>0%</strong>
@@ -1304,7 +1304,7 @@ function holdingMarketValueHtml(row) {
   );
   if (!Number.isFinite(lastEquity)) return '<span class="flat">—</span>';
   const totalAssets = 1000000 * lastEquity;
-  if (row.changeType === "sell") {
+  if (row.changeType === "sell" && !row.isHolding) {
     return '<span class="price-pair"><strong>¥0</strong></span>';
   }
   if (!row.isHolding) return '<span class="flat">—</span>';
