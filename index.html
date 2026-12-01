@@ -17,7 +17,7 @@
   </script>
   <title>5破10推演量化策略 · 回测面板</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307111d'/%3E%3Cpath d='M14 45V29l9-8 9 8v16M35 45V19l8 7 7-7v26' fill='none' stroke='%2348e1d1' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="assets/app.css?v=f2b952a955c8">
+  <link rel="stylesheet" href="assets/app.css?v=4040ddc0cfba">
 </head>
 <body>
   <div class="loading-screen" id="loadingScreen">
@@ -561,7 +561,7 @@
             <div class="trade-rule-panel-head">
               <div>
                 <span class="rule-kicker">卖出</span>
-                <h3>六条离场规则，兼顾收益与回撤</h3>
+                <h3>七条离场规则，兼顾收益与回撤</h3>
               </div>
             </div>
             <div class="trade-rule-list buy-rule-list sell-rule-list">
@@ -583,6 +583,21 @@
                   <div class="buy-rule-card-head">
                     <span class="rule-index">02</span>
                     <span class="rule-title">
+                      <strong class="rule-heading">买入次日冲高回落止损</strong>
+                      <span class="rule-tag">次日止损</span>
+                    </span>
+                  </div>
+                  <div class="rule-copy buy-rule-detail">
+                    <p><b>定义：</b>买入次日盘中最高价相对买入价的最大浮盈超过 2%，且该日收盘相对买入价低于 -3%，按该日收盘价止损。</p>
+                    <p><b>说明：</b>识别盘中冲高后明显回落的弱势走势，在首个可验证交易日及时止损，避免高开低走继续拖累组合。</p>
+                  </div>
+                </article>
+              </div>
+              <div class="buy-rule-pair">
+                <article class="buy-rule-card">
+                  <div class="buy-rule-card-head">
+                    <span class="rule-index">03</span>
+                    <span class="rule-title">
                       <strong class="rule-heading">早期MFE低于2%提前退出</strong>
                       <span class="rule-tag">早期淘汰</span>
                     </span>
@@ -592,11 +607,9 @@
                     <p><b>说明：</b>用于剔除买入后没有迅速形成有效上涨趋势的标的，减少弱趋势继续消耗时间和资金效率。</p>
                   </div>
                 </article>
-              </div>
-              <div class="buy-rule-pair">
                 <article class="buy-rule-card">
                   <div class="buy-rule-card-head">
-                    <span class="rule-index">03</span>
+                    <span class="rule-index">04</span>
                     <span class="rule-title">
                       <strong class="rule-heading">指数多转空AI硬件强平</strong>
                       <span class="rule-tag">指数风控</span>
@@ -607,9 +620,11 @@
                     <p><b>说明：</b>AI 硬件高波动且与指数强关联。多转空并跌破 MA5 后，先退出以避免一次趋势转弱拖成深度回撤。</p>
                   </div>
                 </article>
+              </div>
+              <div class="buy-rule-pair">
                 <article class="buy-rule-card">
                   <div class="buy-rule-card-head">
-                    <span class="rule-index">04</span>
+                    <span class="rule-index">05</span>
                     <span class="rule-title">
                       <strong class="rule-heading">分组多占比达到90%卖出</strong>
                       <span class="rule-tag">板块过热</span>
@@ -620,11 +635,9 @@
                     <p><b>说明：</b>分组一致性达到极值后主动兑现，避免继续持有趋势末端的拥挤仓位。</p>
                   </div>
                 </article>
-              </div>
-              <div class="buy-rule-pair">
                 <article class="buy-rule-card">
                   <div class="buy-rule-card-head">
-                    <span class="rule-index">05</span>
+                    <span class="rule-index">06</span>
                     <span class="rule-title">
                       <strong class="rule-heading">最高价下移分批止盈</strong>
                       <span class="rule-tag">盈利保护</span>
@@ -635,9 +648,11 @@
                     <p><b>说明：</b>半仓按持仓股数拆分：卖出数量 = 当前持仓数量 ÷ 2（向下取整），再按成交价计算卖出金额和剩余市值。</p>
                   </div>
                 </article>
+              </div>
+              <div class="buy-rule-pair sell-rule-single">
                 <article class="buy-rule-card">
                   <div class="buy-rule-card-head">
-                    <span class="rule-index">06</span>
+                    <span class="rule-index">07</span>
                     <span class="rule-title">
                       <strong class="rule-heading">分档 MA5 离场</strong>
                       <span class="rule-tag">均线离场</span>
@@ -650,7 +665,7 @@
                 </article>
               </div>
             </div>
-            <p class="rule-footnote">01 为盘中止损，02～06 均在收盘确认。若 02～06 同日触发，统一按同一收盘价退出；若盘中 -8% 与任何收盘信号重叠，-8% 按实际止损成交。</p>
+            <p class="rule-footnote">01 为盘中止损，02～07 均在收盘确认。若 02～07 同日触发，统一按同一收盘价退出；若盘中 -8% 与任何收盘信号重叠，-8% 按实际止损成交。</p>
           </article>
 
           <article class="panel trade-rule-panel allocation-rule-panel">
@@ -994,6 +1009,6 @@
 
   <div class="toast" id="toast"></div>
   <script src="assets/echarts.min.js"></script>
-  <script src="assets/app.js?v=f2b952a955c8"></script>
+  <script src="assets/app.js?v=4040ddc0cfba"></script>
 </body>
 </html>

@@ -2608,6 +2608,15 @@ main {
   border-bottom: 0;
 }
 
+.sell-rule-list .sell-rule-single {
+  grid-template-columns: 1fr;
+}
+
+.sell-rule-list .sell-rule-single .buy-rule-card {
+  grid-column: 1 / -1;
+  border-right: 0;
+}
+
 .buy-rule-list .buy-rule-card:nth-child(5),
 .buy-rule-list .buy-rule-card:nth-child(6) {
   grid-column: auto;
