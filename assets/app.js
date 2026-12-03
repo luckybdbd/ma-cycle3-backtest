@@ -685,6 +685,7 @@ function populateOverview() {
   toneElement("accountReturn", portfolio.totalReturnPct);
   toneElement("accountDrawdown", portfolio.maxDrawdownPct);
 
+  setText("funnelUniverse", formatInt(funnel.universe));
   setText("funnelSignals", formatInt(funnel.signals));
   setText("funnelLimit", formatInt(funnel.limitSkipped));
   setText("funnelBuyable", formatInt(funnel.buyable));
