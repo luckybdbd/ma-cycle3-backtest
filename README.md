@@ -11,7 +11,7 @@ Exit: AI hardware is cleared at the close when the Shanghai Composite enters
 MA5-to-MA10 bearish transition. A stock with more than 8% holding return sells
 half on the first lower high and clears the remainder after the prescribed
 lower-high sequence. A holding group is cleared at the close when its breadth
-first reaches 90%. A break below MA5 exits
+first declines after having reached 90%. A break below MA5 exits
 the remaining position, and a -8% stop is enforced
 intraday from the next trading day. If MFE remains below 2% after the second
 trading day, the position exits at that close.
