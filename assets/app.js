@@ -328,7 +328,12 @@ function shouldUseLiveSignals(live) {
   }
   const clock = shanghaiClock();
   const formalDate = String(state.data?.meta?.candidateDate || "");
-  if (formalDate === live.marketDate) {
+  const formalGeneratedAt = String(state.data?.meta?.generatedAt || "");
+  const formalGeneratedClock = formalGeneratedAt.slice(11, 16);
+  const formalIsOfficialClose =
+    formalGeneratedAt.slice(0, 10) === live.marketDate &&
+    formalGeneratedClock >= "15:05";
+  if (formalDate === live.marketDate && formalIsOfficialClose) {
     // 收盘正式数据一旦生成，就始终覆盖同一交易日最后一份盘中快照，
     // 即使监控随后又被手动启动，也不能把持仓状态回退到盘中。
     return false;
