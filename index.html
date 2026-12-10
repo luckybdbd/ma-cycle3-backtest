@@ -17,7 +17,7 @@
   </script>
   <title>5破10推演量化策略 · 回测面板</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307111d'/%3E%3Cpath d='M14 45V29l9-8 9 8v16M35 45V19l8 7 7-7v26' fill='none' stroke='%2348e1d1' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="assets/app.css?v=856d06f41da8">
+  <link rel="stylesheet" href="assets/app.css?v=249a4ad48b3a">
 </head>
 <body>
   <div class="loading-screen" id="loadingScreen">
@@ -354,6 +354,7 @@
                 <th>MA5拐头价</th>
                 <th>MA5回踩价</th>
                 <th class="projection-col">推演次日5-10 / 增幅</th>
+                <th class="volume-col">量比</th>
                 <th class="group-ratio-col">分组多占比</th>
                 <th class="score-col">评分 / 建议仓位</th>
                 <th class="change-last-col" id="candidateChangeHeader">当日变动</th>
@@ -391,6 +392,7 @@
                 <th>MA5拐头价</th>
                 <th>MA5回踩价</th>
                 <th class="projection-col">推演次日5-10 / 增幅</th>
+                <th class="volume-col">量比</th>
                 <th class="group-ratio-col">分组多占比</th>
                 <th class="score-col">评分</th>
                 <th class="num position-context-col">仓位</th>
@@ -541,7 +543,7 @@
                     </span>
                   </div>
                   <div class="rule-copy buy-rule-detail">
-                    <p><b>定义：</b>20% 分组多占比 + 80% 推演后间距。</p>
+                    <p><b>定义：</b>20% 分组多占比 + 50% 量比 + 30% 推演后间距。</p>
                     <p><b>说明：</b>评分用于同组和同日候选的质量排序，更像是风险下限，不是主要选股条件。</p>
                   </div>
                 </article>
@@ -723,14 +725,16 @@
               <span class="rule-kicker">评分</span>
               <h3>信号综合评分规则</h3>
             </div>
-            <span class="panel-tip">评分 0–1 · 参考比较</span>
+            <span class="panel-tip">评分 0–1 · 正式排序</span>
           </div>
           <div class="score-formula">
             <span>综合评分</span>
             <span class="score-formula-operator">=</span>
             <strong>20% 分组多占比分位</strong>
             <b>+</b>
-            <strong>80% 推演后 5–10 间距分位</strong>
+            <strong>50% 量比分位</strong>
+            <b>+</b>
+            <strong>30% 推演后 5–10 间距分位</strong>
           </div>
           <div class="score-dimension-grid">
             <div class="score-dimension">
@@ -738,11 +742,15 @@
               <p>统计分组内 MA5与MA10均向上且 MA5＞MA10的股票占比；占比越高，分组内多头越一致。</p>
             </div>
             <div class="score-dimension">
+              <strong>量比</strong>
+              <p>信号日成交量相对前5个交易日平均成交量的倍数；量能承接越强，分位越高。</p>
+            </div>
+            <div class="score-dimension">
               <strong>推演后 5–10 间距</strong>
               <p>推演次日平盘，重新计算 MA5 / MA10；数值越大，推演后的多头间隔越充分。</p>
             </div>
           </div>
-          <small class="score-rule-note">两个原始指标先转为分位排名，再按权重合成；两项均按数值越大分位越高。评分只用于横向参考，不替代买入硬条件和持仓上限。</small>
+          <small class="score-rule-note">三个原始指标先转为分位排名，再按权重合成；三项均按数值越大分位越高。评分达到0.30才进入买入筛选，同时仍受其他硬条件和持仓上限约束。</small>
         </article>
       </section>
 
@@ -1010,6 +1018,6 @@
 
   <div class="toast" id="toast"></div>
   <script src="assets/echarts.min.js"></script>
-  <script src="assets/app.js?v=856d06f41da8"></script>
+  <script src="assets/app.js?v=249a4ad48b3a"></script>
 </body>
 </html>

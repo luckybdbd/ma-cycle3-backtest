@@ -1691,6 +1691,15 @@ main {
     min-width: 92px;
 }
 
+.candidate-table .volume-col {
+    min-width: 64px;
+    color: var(--text-soft);
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+}
+
 .candidate-table .market-value-col {
     min-width: 92px;
     white-space: nowrap;
