@@ -1687,11 +1687,64 @@ main {
   min-width: 100px;
 }
 
+.candidate-table:not(.changes-view) th,
+.candidate-table:not(.changes-view) td {
+  padding: 6px 4px;
+}
+
+.candidate-table:not(.changes-view) th {
+  font-size: 9px;
+  line-height: 1.25;
+  vertical-align: bottom;
+  white-space: normal;
+}
+
+.candidate-table:not(.changes-view) .col-code {
+  width: 60px;
+  min-width: 60px;
+}
+
+.candidate-table:not(.changes-view) .col-name {
+  left: 60px;
+  width: 96px;
+  min-width: 96px;
+}
+
+.candidate-table:not(.changes-view) .first-selected-col {
+  width: 90px;
+  min-width: 90px;
+}
+
+.candidate-table:not(.changes-view) .prior-high-col {
+  min-width: 108px;
+}
+
+.candidate-table:not(.changes-view) .volume-col {
+  min-width: 48px;
+}
+
+.candidate-table:not(.changes-view) .group-ratio-col {
+  min-width: 74px;
+}
+
+.candidate-table:not(.changes-view) td.projection-col .ma-cell {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  line-height: 1.25;
+}
+
+.candidate-table:not(.changes-view) th:last-child,
+.candidate-table:not(.changes-view) td:last-child {
+  width: 180px;
+  min-width: 180px;
+}
+
 .candidate-table .group-ratio-col {
     min-width: 92px;
 }
 
-.candidate-table .volume-col {
+.candidate-table td.volume-col {
     min-width: 64px;
     color: var(--text-soft);
     font-family: var(--mono);
