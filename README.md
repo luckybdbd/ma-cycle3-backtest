@@ -13,7 +13,8 @@ half on the first lower high and clears the remainder after the prescribed
 lower-high sequence. A holding group is cleared at the close when its breadth
 first declines after having reached 90%. Tiered MA5 exits apply at the close:
 below 3% profit exits below MA5, 3%-15% profit exits below MA5×1.03, and
-above 15% profit exits below MA5×1.02. A -8% stop is enforced
+above 15% profit exits below MA5×1.02. If cumulative MAE makes a new low for
+two consecutive trading days, the position exits at that day's close. A -8% stop is enforced
 intraday from the next trading day. If MFE remains below 2% after the second
 trading day, the position exits at that close.
 

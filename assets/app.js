@@ -2393,7 +2393,9 @@ function renderExitReasonChart() {
   const ordered = [...rows].reverse();
   const colorFor = (reason) => {
     if (reason.includes("强制卖出（低开）")) return COLOR.amber;
-    if (reason.includes("MFE")) return COLOR.amber;
+    if (reason.includes("MFE") || reason.includes("MAE")) {
+      return COLOR.amber;
+    }
     if (reason.includes("强制卖出")) return COLOR.green;
     if (
       reason === "跌破MA5" ||
@@ -2409,6 +2411,15 @@ function renderExitReasonChart() {
       .replace("持仓收益＞0%且", "");
     if (cleanReason.includes("低开")) return "−8% 强制止损（低开）";
     if (cleanReason.includes("MFE")) return "前2日 MFE<2% 提前退出";
+    if (cleanReason.includes("MAE连续")) {
+      if (cleanReason.includes("同日原卖出规则")) {
+        return "最高价下移 · 同日 MAE 清仓";
+      }
+      if (cleanReason.includes("剩余半仓沿用原卖出规则")) {
+        return "最高价下移 · 剩余半仓 MAE 清仓";
+      }
+      return "MAE 连续2日下降清仓";
+    }
     if (
       cleanReason.includes("AI硬件") &&
       cleanReason.includes("指数多转空")

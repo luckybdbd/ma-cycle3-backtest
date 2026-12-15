@@ -17,7 +17,7 @@
   </script>
   <title>5破10推演量化策略 · 回测面板</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307111d'/%3E%3Cpath d='M14 45V29l9-8 9 8v16M35 45V19l8 7 7-7v26' fill='none' stroke='%2348e1d1' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="assets/app.css?v=c9a03d20b462">
+  <link rel="stylesheet" href="assets/app.css?v=a9566686caeb">
 </head>
 <body>
   <div class="loading-screen" id="loadingScreen">
@@ -366,43 +366,6 @@
         </div>
       </article>
 
-      <article class="panel table-panel intraday-jump-panel" id="intraday-jumps">
-        <div class="table-toolbar">
-          <div>
-            <h3>盘中直接跳多信号</h3>
-            <p class="intraday-jump-note">盘中曾进入“全部信号”，随后因涨幅推升直接越过空转多3转为多。</p>
-          </div>
-        </div>
-        <div class="table-scroll candidate-scroll candidate-table-frame">
-          <table class="data-table candidate-table jump-signal-table" id="intradayJumpTable">
-            <thead>
-              <tr>
-                <th class="sticky-col col-code">代码</th>
-                <th class="sticky-col col-name">名称</th>
-                <th class="first-selected-col">首次出现时间</th>
-                <th>现价 / 涨幅</th>
-                <th class="num position-col">成本 / 持仓收益</th>
-                <th>趋势</th>
-                <th class="prior-high-col">最高价较前两日高点≥1%</th>
-                <th>MA10方向 / 连续</th>
-                <th title="假设次日收盘价等于当日收盘价，比较重算后的 MA10 与今日 MA10；仅作参考，不进入评分。">推演次日MA10方向</th>
-                <th>MA10拐头价</th>
-                <th>MA10回踩价</th>
-                <th>MA5方向 / 连续</th>
-                <th>MA5拐头价</th>
-                <th>MA5回踩价</th>
-                <th class="projection-col">推演次日5-10 / 增幅</th>
-                <th class="volume-col" title="同花顺口径：盘中按已交易时间折算全天成交量，收盘为当日成交量除以前5个交易日平均成交量。">量比</th>
-                <th class="group-ratio-col">分组多占比</th>
-                <th class="score-col">评分</th>
-                <th class="num position-context-col">仓位</th>
-              </tr>
-            </thead>
-            <tbody id="intradayJumpTableBody"></tbody>
-          </table>
-        </div>
-      </article>
-
       <article class="panel allocation-panel">
         <div class="panel-head">
           <div>
@@ -449,6 +412,43 @@
             <div class="position-stage" data-stage-key="多转空2"><span>多转空 · 进度2</span><strong>0%</strong></div>
             <div class="position-stage" data-stage-key="多转空3"><span>多转空 · 进度3</span><strong>0%</strong></div>
           </div>
+        </div>
+      </article>
+
+      <article class="panel table-panel intraday-jump-panel" id="intraday-jumps">
+        <div class="table-toolbar">
+          <div>
+            <h3>盘中直接跳多信号</h3>
+            <p class="intraday-jump-note">盘中曾进入“全部信号”，随后因涨幅推升直接越过空转多3转为多。</p>
+          </div>
+        </div>
+        <div class="table-scroll candidate-scroll candidate-table-frame">
+          <table class="data-table candidate-table jump-signal-table" id="intradayJumpTable">
+            <thead>
+              <tr>
+                <th class="sticky-col col-code">代码</th>
+                <th class="sticky-col col-name">名称</th>
+                <th class="first-selected-col">首次出现时间</th>
+                <th>现价 / 涨幅</th>
+                <th class="num position-col">成本 / 持仓收益</th>
+                <th>趋势</th>
+                <th class="prior-high-col">最高价较前两日高点≥1%</th>
+                <th>MA10方向 / 连续</th>
+                <th title="假设次日收盘价等于当日收盘价，比较重算后的 MA10 与今日 MA10；仅作参考，不进入评分。">推演次日MA10方向</th>
+                <th>MA10拐头价</th>
+                <th>MA10回踩价</th>
+                <th>MA5方向 / 连续</th>
+                <th>MA5拐头价</th>
+                <th>MA5回踩价</th>
+                <th class="projection-col">推演次日5-10 / 增幅</th>
+                <th class="volume-col" title="同花顺口径：盘中按已交易时间折算全天成交量，收盘为当日成交量除以前5个交易日平均成交量。">量比</th>
+                <th class="group-ratio-col">分组多占比</th>
+                <th class="score-col">评分</th>
+                <th class="num position-context-col">仓位</th>
+              </tr>
+            </thead>
+            <tbody id="intradayJumpTableBody"></tbody>
+          </table>
         </div>
       </article>
 
@@ -584,7 +584,7 @@
             <div class="trade-rule-panel-head">
               <div>
                 <span class="rule-kicker">卖出</span>
-                <h3>七条离场规则，兼顾收益与回撤</h3>
+                <h3>八条离场规则，兼顾收益与回撤</h3>
               </div>
             </div>
             <div class="trade-rule-list buy-rule-list sell-rule-list">
@@ -672,7 +672,7 @@
                   </div>
                 </article>
               </div>
-              <div class="buy-rule-pair sell-rule-single">
+              <div class="buy-rule-pair">
                 <article class="buy-rule-card">
                   <div class="buy-rule-card-head">
                     <span class="rule-index">07</span>
@@ -686,9 +686,22 @@
                     <p><b>说明：</b>中段利润用更紧的保护线，避免宽幅波动中利润回吐；进入大趋势后放宽离场线，让强势股继续运行。</p>
                   </div>
                 </article>
+                <article class="buy-rule-card">
+                  <div class="buy-rule-card-head">
+                    <span class="rule-index">08</span>
+                    <span class="rule-title">
+                      <strong class="rule-heading">MAE连续2日下降清仓</strong>
+                      <span class="rule-tag">弱势退出</span>
+                    </span>
+                  </div>
+                  <div class="rule-copy buy-rule-detail">
+                    <p><b>定义：</b>持仓期间，以买入价为起点计算累计最大不利偏移 MAE（最低价相对买入价的最大浮亏）；若连续 2 个交易日继续创出新低、即 MAE 连续下降，按第 2 日收盘价清仓。</p>
+                    <p><b>说明：</b>连续两日扩大浮亏低点，说明持仓没有形成有效支撑，提前退出以避免回撤进一步扩大。</p>
+                  </div>
+                </article>
               </div>
             </div>
-            <p class="rule-footnote">01 为盘中止损，02～07 均在收盘确认。若 02～07 同日触发，统一按同一收盘价退出；若盘中 -8% 与任何收盘信号重叠，-8% 按实际止损成交。</p>
+            <p class="rule-footnote">01 为盘中止损，02～08 均在收盘确认。若 02～08 同日触发，统一按同一收盘价退出；若盘中 -8% 与任何收盘信号重叠，-8% 按实际止损成交。</p>
           </article>
 
           <article class="panel trade-rule-panel allocation-rule-panel">
@@ -1033,6 +1046,6 @@
 
   <div class="toast" id="toast"></div>
   <script src="assets/echarts.min.js"></script>
-  <script src="assets/app.js?v=c9a03d20b462"></script>
+  <script src="assets/app.js?v=a9566686caeb"></script>
 </body>
 </html>
