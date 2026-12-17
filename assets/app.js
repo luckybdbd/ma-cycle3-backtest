@@ -705,6 +705,7 @@ function populateOverview() {
   setText("kpiAnnualized", formatPct(portfolio.annualizedPct, true));
   setText("kpiWinRate", formatPct(stats.all.winRatePct, false));
   setText("kpiTradeCount", formatInt(stats.all.count));
+  setText("kpiOpenCount", formatInt(stats.all.openCount));
   setText("kpiAvgReturn", formatPct(stats.all.avgReturnPct, true));
   setText("kpiMedian", formatPct(stats.all.medianReturnPct, true));
   setText("kpiPf", formatNumber(stats.all.profitFactor, 2));
@@ -715,7 +716,8 @@ function populateOverview() {
   setText("kpiActive", `${formatNumber(portfolio.avgActive, 1)} 笔`);
   setText("kpiMaxActive", formatInt(portfolio.maxActive));
   setText("kpiDayWin", formatPct(portfolio.holdingDayWinPct, false));
-  setText("kpiDays", formatInt(portfolio.tradingDays));
+  setText("kpiDays", formatInt(portfolio.holdingDayCount));
+  setText("kpiWinningDays", formatInt(portfolio.holdingDayWins));
   setText("distributionSampleTip", `${formatInt(stats.all.count)} 笔`);
   toneElement("kpiTotalReturn", portfolio.totalReturnPct);
   toneElement("kpiAnnualized", portfolio.annualizedPct);
@@ -1177,6 +1179,7 @@ function passesNonPositionSignalChecks(row = {}) {
   if (Number.isFinite(gapDelta) && gapDelta < 1) return false;
   const score = Number(row.score);
   if (Number.isFinite(score) && score < 0.30) return false;
+
   if (row.projectedSuccess === false) return false;
   if (row.priorHighBreak === false) return false;
   return true;
@@ -1266,7 +1269,7 @@ function scorePositionHtml(score, positionPct, holdingWeightPct) {
         : "未入仓";
   return `
     <span class="price-pair">
-      <strong>${formatNumber(score, 3)}</strong>
+      <strong>${formatNumber(score, 4)}</strong>
       <small>${detail}</small>
     </span>`;
 }
@@ -1277,7 +1280,7 @@ function scoreOnlyHtml(score) {
   }
   return `
     <span class="price-pair">
-      <strong>${formatNumber(score, 3)}</strong>
+      <strong>${formatNumber(score, 4)}</strong>
     </span>`;
 }
 
@@ -1311,6 +1314,7 @@ function holdingMarketValueHtml(row) {
     return `
       <span class="price-pair">
         <strong>¥${formatAmount(actualMarketValue)}</strong>
+        ${row.isHolding && row.quantity > 0 ? `<small>${formatInt(row.quantity)} 股</small>` : ""}
       </span>`;
   }
   const lastEquity = Number(
@@ -1397,7 +1401,7 @@ function holdingDaysHtml(row) {
     return '<span class="flat">—</span>';
   }
   const days =
-    row.changeType === "sell"
+    row.changeType === "sell" && !row.isHolding
       ? Number(row.holdingDays)
       : currentHoldingDays(row);
   if (!Number.isFinite(days)) {
@@ -1480,6 +1484,10 @@ function populateFilters() {
 }
 
 function bindInteractions() {
+  document.getElementById("tradeTableBody").addEventListener("click", (event) => {
+    const button = event.target.closest("[data-trade-id]");
+    if (button) openTrade(button.dataset.tradeId);
+  });
   document.querySelectorAll("#candidateScope button").forEach((button) => {
     button.addEventListener("click", () => {
       state.candidateScope = button.dataset.scope;
@@ -1661,12 +1669,17 @@ function populateTradeTable() {
     body.innerHTML = rows
       .map((trade) => {
         const isBuy = trade.action === "buy";
+        const reduced = trade.halfSellQuantity > 0;
+        const dateNote = isBuy
+          ? reduced ? "已减仓 · 持有中" : "持有中"
+          : `卖出 ${escapeHtml(trade.date || "—")}`;
+        const tradeId = `${trade.code}_${trade.entryDate}`;
         return `
           <tr>
             <td>
               <div class="trade-date">
                 <span>${escapeHtml(trade.entryDate || trade.date || "—")}</span>
-                <small>${isBuy ? "尚未卖出" : `卖出 ${escapeHtml(trade.date || "—")}`}</small>
+                <small>${dateNote}</small>
               </div>
             </td>
             <td class="num">${
@@ -1676,16 +1689,21 @@ function populateTradeTable() {
             }</td>
             <td><span class="status-badge ${isBuy ? "buy" : "sell"}">${escapeHtml(trade.actionLabel)}</span></td>
             <td class="code-cell">${escapeHtml(trade.code)}</td>
-            <td><strong style="color:var(--text);font-weight:600">${escapeHtml(trade.name)}</strong></td>
+            <td><button type="button" class="trade-link" data-trade-id="${escapeHtml(tradeId)}">${escapeHtml(trade.name)}</button></td>
             <td>${escapeHtml(trade.group)}</td>
             <td class="num">${formatPrice(trade.entryPrice ?? trade.price)}</td>
-            <td class="num">${formatPrice(trade.price)}</td>
+            <td class="num"><div class="trade-date">
+              <span>${isBuy ? "现价" : reduced ? "清仓" : "卖出"} ${formatPrice(trade.price)}</span>
+              ${reduced ? `<small>减仓 ${formatPrice(trade.highDropFirstExitPrice)}</small>` : ""}
+            </div></td>
             <td class="num">${formatNumber(trade.weightPct, 1)}%</td>
             <td class="num ${trade.returnPct === null || trade.returnPct === undefined ? "" : pctClass(trade.returnPct)}">
               ${
                 trade.returnPct === null || trade.returnPct === undefined
                   ? '<span class="flat">—</span>'
-                  : `<strong style="font-weight:600">${formatPct(trade.returnPct, true)}</strong>`
+                  : `<div class="trade-date"><strong>${formatPct(trade.returnPct, true)}</strong>
+                       ${reduced && isBuy ? `<small>余仓 ${formatPct(trade.holdingReturnPct, true)}</small>` : ""}
+                     </div>`
               }
             </td>
             <td class="trade-reason">${escapeHtml(tradeReasonText(trade.reason))}</td>
@@ -2276,7 +2294,9 @@ function renderGroupChart() {
 
 function renderScatterChart() {
   const chart = getChart("scatterChart");
-  const trades = state.data.performanceTrades || state.data.trades;
+  const trades = (state.data.performanceTrades || state.data.trades).filter(
+    (trade) => Number.isFinite(trade.mfePct) && Number.isFinite(trade.maePct)
+  );
   const maeValues = trades.map((trade) => Number(trade.maePct) || 0);
   const mfeValues = trades.map((trade) => Number(trade.mfePct) || 0);
   const xMin = Math.min(-10, Math.floor(Math.min(...maeValues) / 5) * 5);
@@ -2293,7 +2313,7 @@ function renderScatterChart() {
         const [mae, mfe, ret, code, name, date] = params.value;
         return `<div style="color:${COLOR.text};font-size:11px">${name} <span style="color:${COLOR.dim};font-family:${FONT_MONO}">${code}</span></div>
           <div style="margin-top:4px;color:${COLOR.dim};font-size:9px">${date}</div>
-          <div style="margin-top:6px;color:${ret >= 0 ? COLOR.red : COLOR.green}">最终收益 <b style="float:right;margin-left:18px">${signed(ret)}%</b></div>
+          <div style="margin-top:6px;color:${ret >= 0 ? COLOR.red : COLOR.green}">整笔收益 <b style="float:right;margin-left:18px">${signed(ret)}%</b></div>
           <div style="margin-top:2px;color:${COLOR.soft};font-size:9px">MFE <b style="float:right;margin-left:18px">${signed(mfe)}%</b></div>
           <div style="margin-top:2px;color:${COLOR.soft};font-size:9px">MAE <b style="float:right;margin-left:18px">${signed(mae)}%</b></div>`;
       },
@@ -2569,6 +2589,8 @@ function resizeCharts() {
 function openTrade(id) {
   const trade = state.data.trades.find((row) => row.id === id);
   if (!trade) return;
+  const holding = trade.status === "持有中";
+  const reduced = trade.halfSellQuantity > 0;
   state.drawerType = "trade";
   state.drawerId = id;
   setText("drawerKicker", "逐笔复盘");
@@ -2578,20 +2600,27 @@ function openTrade(id) {
     <span class="tag ${trade.returnPct >= 0 ? "status-badge buy" : "status-badge skip"}">${formatPct(trade.returnPct, true)}</span>
     <span class="tag status-badge">${escapeHtml(trade.exitReason)}</span>`;
   document.getElementById("drawerMetrics").innerHTML = [
-    metricHtml("最终收益", formatPct(trade.returnPct, true), trade.returnPct),
+    metricHtml("整笔收益", formatPct(trade.returnPct, true), trade.returnPct),
     metricHtml("持有交易日", `${trade.holdingDays} 天`),
     metricHtml("MFE", formatPct(trade.mfePct, true), trade.mfePct),
     metricHtml("MAE", formatPct(trade.maePct, true), trade.maePct),
   ].join("");
   document.getElementById("drawerDetails").innerHTML = detailTable([
-    ["入场", `${trade.entryDate} / ${formatPrice(trade.entryPrice)}`],
-    ["当日 5-10 间距", formatPct(trade.gapPct, true)],
-    ["推演次日 5-10 / 增幅", `${formatPct(trade.projectedGapPct, true)} / ${formatPct(trade.gapDeltaPct, true)}`],
-    ["出场", `${trade.exitDate} / ${formatPrice(trade.exitPrice)}`],
-    ["推演 5破10 日", trade.projectedDate],
-    ["实际次日 5破10", trade.actualSuccess ? "成功" : "未成功"],
+    ["买入日 / 买入价", `${trade.entryDate} / ${formatPrice(trade.entryPrice)}`],
+    ["买入股数", `${formatInt(trade.buyQuantity)} 股`],
+    ...(reduced ? [
+      ["减仓日 / 减仓价", `${trade.highDropFirstExitDate} / ${formatPrice(trade.highDropFirstExitPrice)}`],
+      ["减仓股数 / 回款", `${formatInt(trade.halfSellQuantity)} 股 / ¥${formatNumber(trade.halfSellAmount, 2)}`],
+    ] : []),
+    ...(holding ? [
+      ["现价 / 剩余股数", `${formatPrice(trade.currentPrice)} / ${formatInt(trade.remainingQuantity)} 股`],
+      ["剩余持仓收益", formatPct(trade.holdingReturnPct, true)],
+    ] : [
+      ["清仓日 / 清仓价", `${trade.exitDate} / ${formatPrice(trade.finalSellPrice ?? trade.exitPrice)}`],
+      ["清仓股数", `${formatInt(trade.buyQuantity - trade.halfSellQuantity)} 股`],
+    ]),
     ["状态", trade.status],
-    ["分组", trade.group],
+    ["综合评分", formatNumber(trade.score, 4)],
   ]);
   openDrawer();
   window.setTimeout(() => renderTradeChart(trade), 90);
@@ -2656,7 +2685,7 @@ function openSignal(code, scope = "changes") {
       ? [
           metricHtml("持仓成本", formatPrice(signal.entryPrice)),
           metricHtml(
-            signal.changeType === "sell" ? "已实现收益" : "持仓收益",
+            signal.isHolding ? "剩余持仓收益" : "已实现收益",
             positionReturn === null ? "—" : formatPct(positionReturn, true),
             positionReturn
           ),
@@ -2678,7 +2707,7 @@ function openSignal(code, scope = "changes") {
           signal.changeType === "buy"
             ? buyLabel
             : signal.changeType === "sell"
-              ? `${signal.actionLabel || "当天卖出"} ${formatPrice(signal.close)}`
+              ? `${signal.actionLabel || "当天卖出"} ${formatPrice(signal.executionPrice ?? signal.close)}`
               : "持仓未动",
         ]]
       : []),
@@ -2687,6 +2716,7 @@ function openSignal(code, scope = "changes") {
     ["推演次日 5-10 间距", formatPct(signal.projectedGapPct, true)],
     ["间距增幅", formatPct(signal.gapDeltaPct, true)],
     ["量比", signal.volumeRatio === null || signal.volumeRatio === undefined ? "—" : formatNumber(signal.volumeRatio, 2)],
+    ...(signal.score != null ? [["综合评分", formatNumber(signal.score, 4)]] : []),
     ["分组多占比", signal.groupManyRatioPct === null || signal.groupManyRatioPct === undefined ? "—" : `${formatNumber(signal.groupManyRatioPct, 2)}%`],
     ["推演次日 MA5", formatPrice(signal.projectedMa5)],
     ["推演次日 MA10", formatPrice(signal.projectedMa10)],
@@ -2759,12 +2789,12 @@ function renderTradeChart(item) {
   state.charts.tradeChart = chart;
   const isTrade = state.drawerType === "trade";
   const entryDate = isTrade ? item.entryDate : item.date;
-  const exitDate = isTrade ? item.exitDate : null;
+  const exitDate = isTrade && item.status !== "持有中" ? item.exitDate : null;
   const entryPrice = isTrade
     ? item.entryPrice
     : bars.ohlc[bars.dates.indexOf(item.date)]?.[1];
   const exitPrice = isTrade
-    ? item.exitPrice
+    ? item.finalSellPrice ?? item.exitPrice
     : bars.ohlc[bars.dates.indexOf(item.date)]?.[1];
   const points = [];
   if (entryDate && entryPrice) {
@@ -2774,6 +2804,15 @@ function renderTradeChart(item) {
       value: isTrade ? "买" : "今",
       itemStyle: { color: isTrade ? COLOR.red : COLOR.cyan },
       label: { color: isTrade ? COLOR.red : COLOR.cyan, fontSize: 9, fontWeight: 600 },
+    });
+  }
+  if (isTrade && item.halfSellQuantity > 0 && item.highDropFirstExitDate !== exitDate) {
+    points.push({
+      name: "减仓",
+      coord: [item.highDropFirstExitDate, item.highDropFirstExitPrice],
+      value: "减",
+      itemStyle: { color: COLOR.green },
+      label: { color: COLOR.green, fontSize: 9, fontWeight: 600 },
     });
   }
   if (isTrade && exitDate && exitPrice) {

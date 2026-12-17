@@ -2283,6 +2283,23 @@ main {
   font-weight: 400;
 }
 
+.trade-link {
+  border: 0;
+  background: transparent;
+  padding: 3px 0;
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline dotted var(--text-dim);
+  text-underline-offset: 3px;
+}
+
+.trade-link:hover, .trade-link:focus-visible {
+  color: var(--cyan);
+  text-decoration-style: solid;
+}
+
 .trade-table .num {
   text-align: right;
 }

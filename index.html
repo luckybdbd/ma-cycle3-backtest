@@ -17,7 +17,7 @@
   </script>
   <title>5破10推演量化策略 · 回测面板</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307111d'/%3E%3Cpath d='M14 45V29l9-8 9 8v16M35 45V19l8 7 7-7v26' fill='none' stroke='%2348e1d1' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="assets/app.css?v=a9566686caeb">
+  <link rel="stylesheet" href="assets/app.css?v=222a63803bc1">
 </head>
 <body>
   <div class="loading-screen" id="loadingScreen">
@@ -113,7 +113,7 @@
       <div class="hero-account">
         <div class="account-head">
           <span>模拟组合权益</span>
-          <span class="research-badge">研究回测 · 非实盘</span>
+          <span class="research-badge">评分 ≥ 0.30 · 模拟回测</span>
         </div>
         <div class="account-value" id="accountValue">—</div>
         <div class="account-bottom">
@@ -185,12 +185,12 @@
       <article class="kpi-card" data-tone="cyan">
         <div class="kpi-head"><span>组合累计收益</span><i>01</i></div>
         <strong id="kpiTotalReturn">—</strong>
-        <p><span id="kpiAnnualized">—</span> 年化 · 每日等权</p>
+        <p><span id="kpiAnnualized">—</span> 年化 · 资金账户</p>
       </article>
       <article class="kpi-card" data-tone="red">
         <div class="kpi-head"><span>单笔胜率</span><i>02</i></div>
         <strong id="kpiWinRate">—</strong>
-        <p><span id="kpiTradeCount">—</span> 笔已完成样本</p>
+        <p><span id="kpiTradeCount">—</span> 笔含 <span id="kpiOpenCount">—</span> 笔持仓</p>
       </article>
       <article class="kpi-card" data-tone="cyan">
         <div class="kpi-head"><span>平均单笔</span><i>03</i></div>
@@ -220,7 +220,7 @@
       <article class="kpi-card" data-tone="cyan">
         <div class="kpi-head"><span>持仓日胜率</span><i>08</i></div>
         <strong id="kpiDayWin">—</strong>
-        <p><span id="kpiDays">—</span> 个交易日</p>
+        <p title="前一交易日收盘有持仓才计入，包含清仓日，持平不计胜。"><span id="kpiWinningDays">—</span> 天盈利 / <span id="kpiDays">—</span> 个持仓日</p>
       </article>
     </section>
 
@@ -322,7 +322,7 @@
         <div class="table-toolbar">
           <div>
             <h3>持仓变动与全部信号</h3>
-            <p class="candidate-table-note">默认聚焦持仓变动，盘中实时更新买入和卖出计划。切换查看全部信号，交易日约15:15完成最终持仓更新。</p>
+            <p class="candidate-table-note">持仓收益按剩余股份的现价计算。最大浮盈和浮亏从买入后首个交易日起统计。交易日约 15:15 更新最终持仓。</p>
           </div>
           <div class="segmented" id="candidateScope">
             <button class="active" data-scope="changes">持仓变动 <b id="scopeChangeCount">—</b></button>
@@ -340,7 +340,7 @@
                 <th>现价 / 涨幅</th>
                 <th class="num position-col">成本 / 持仓收益</th>
                 <th class="num position-context-col">仓位</th>
-                <th class="num market-value-col">市值</th>
+                <th class="num market-value-col">市值 / 股数</th>
                 <th class="hold-days-col">持有天数</th>
                 <th class="num mfe-col">MFE</th>
                 <th class="num mae-col">MAE</th>
@@ -456,7 +456,15 @@
         <div class="section-head">
           <div>
             <div class="eyebrow"><span>策略口径</span></div>
-            <h2>信号是怎么变成交易的</h2>
+            <h2>信号是怎么变成交易的</h2><script>
+        if (location.hostname === '127.0.0.1' || location.hostname === 'localhost') {
+          const labLink=document.createElement('a');
+          labLink.href='strategy-lab.html';
+          labLink.textContent='规则对照 · 12/17 研究快照 ↗';
+          labLink.style.cssText='color:var(--cyan);background:var(--cyan-soft);padding:7px 12px;border-radius:8px;font-size:14px;font-weight:600;text-decoration:none;display:inline-block;margin-top:8px';
+          document.currentScript.before(labLink);
+        }
+        </script>
           </div>
         </div>
         <div class="trade-rule-grid">
@@ -559,7 +567,7 @@
                   </div>
                   <div class="rule-copy buy-rule-detail">
                     <p><b>定义：</b>20% 分组多占比 + 20% 量比 + 60% 推演后间距。</p>
-                    <p><b>说明：</b>评分用于同组和同日候选的质量排序，更像是风险下限，不是主要选股条件。</p>
+                    <p><b>说明：</b>评分低于 0.30 不买入，达标后按评分排序并分配仓位。</p>
                   </div>
                 </article>
                 <article class="buy-rule-card">
@@ -778,7 +786,7 @@
               <p>推演次日平盘，重新计算 MA5 / MA10；数值越大，推演后的多头间隔越充分。</p>
             </div>
           </div>
-          <small class="score-rule-note">三个原始指标先转为分位排名，再按权重合成；三项均按数值越大分位越高。评分达到0.30才进入买入筛选，同时仍受其他硬条件和持仓上限约束。</small>
+          <small class="score-rule-note">三个原始指标先转为分位排名，再按权重合成；三项均按数值越大分位越高。综合评分达到 0.30 才进入买入筛选。其他硬条件和持仓上限仍有效。</small>
         </article>
       </section>
 
@@ -906,7 +914,7 @@
         <article class="panel chart-panel scatter-panel">
           <div class="panel-head">
             <div><h3>最大浮盈与最大浮亏路径</h3></div>
-            <span class="panel-tip">点击或悬停查看最终收益</span>
+              <span class="panel-tip">从买入次日起计 · 悬停查看整笔收益</span>
           </div>
           <div class="chart-lg" id="scatterChart"></div>
         </article>
@@ -931,6 +939,7 @@
         <div>
           <div class="eyebrow"><span>交易明细</span></div>
           <h2>策略成交记录</h2>
+            <p class="candidate-table-note">整笔收益合计卖出回款和剩余市值，按买入金额计算。点击股票名称查看分批成交。</p>
         </div>
         <a
           class="ghost-button"
@@ -976,9 +985,9 @@
                 <th>名称</th>
                 <th>分组</th>
                 <th class="num">成本价</th>
-                <th class="num">成交价</th>
+                <th class="num" title="持仓显示现价，已平仓显示最后卖出价。减仓价单列在下方。">现价 / 卖出价</th>
                 <th class="num">买入时仓位</th>
-                <th class="num">收益</th>
+                <th class="num">整笔收益</th>
                 <th>备注</th>
               </tr>
             </thead>
@@ -1003,7 +1012,7 @@
           <div><i>05</i><p>回测默认同日卖出释放的资金可继续参与尾盘买入。实盘需在 14:57 前完成预计卖出并确认成交，建议从 14:55 开始执行；只有已成交释放的资金才能配置新候选。卖单未成交、成交价与收盘价不同，都会使实际仓位和收益与回测产生偏差。</p></div>
         </div>
         <details class="raw-summary">
-          <summary>查看原始回测摘要</summary>
+          <summary>查看资金账户回测摘要</summary>
           <pre id="rawSummary"></pre>
         </details>
       </article>
@@ -1046,6 +1055,6 @@
 
   <div class="toast" id="toast"></div>
   <script src="assets/echarts.min.js"></script>
-  <script src="assets/app.js?v=a9566686caeb"></script>
+  <script src="assets/app.js?v=222a63803bc1"></script>
 </body>
 </html>
