@@ -1589,20 +1589,18 @@ main {
   line-height: 1.6;
 }
 
-.candidate-heading,
 .monitor-controls {
   display: flex;
-  align-items: center;
-  flex-wrap: wrap;
+  flex: none;
   gap: 8px;
+  margin-right: auto;
+  padding-top: 20px;
 }
 
-.candidate-heading {
-  column-gap: 14px;
-}
-
-.candidate-heading h3 {
-  margin: 0;
+@media (max-width: 900px) {
+  .monitor-controls {
+    padding-top: 0;
+  }
 }
 
 .monitor-controls .monitor-button {
