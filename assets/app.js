@@ -3010,3 +3010,33 @@ function escapeHtml(value) {
 function escapeAttr(value) {
   return escapeHtml(value);
 }
+
+/* 下载股池：每次点击时按浏览器本地时间给文件名追加 YYYYMMDD_HHmmss 后缀。 */
+function stampPoolDownloadName(name, now) {
+  const date = now instanceof Date ? now : new Date();
+  const pad = (value) => String(value).padStart(2, "0");
+  const stamp =
+    date.getFullYear() +
+    pad(date.getMonth() + 1) +
+    pad(date.getDate()) +
+    "_" +
+    pad(date.getHours()) +
+    pad(date.getMinutes()) +
+    pad(date.getSeconds());
+  const dot = String(name).lastIndexOf(".");
+  return dot > 0
+    ? `${name.slice(0, dot)}_${stamp}${name.slice(dot)}`
+    : `${name}_${stamp}`;
+}
+
+document.addEventListener(
+  "click",
+  (event) => {
+    const link = event.target?.closest?.("a[data-download-base]");
+    if (!link) return;
+    link.download = stampPoolDownloadName(
+      link.dataset.downloadBase || link.download || "download",
+    );
+  },
+  true,
+);
