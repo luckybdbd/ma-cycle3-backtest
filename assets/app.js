@@ -3011,7 +3011,7 @@ function escapeAttr(value) {
   return escapeHtml(value);
 }
 
-/* 下载股池：每次点击时按浏览器本地时间给文件名追加 YYYYMMDD_HHmmss 后缀。 */
+/* 下载股池：每次点击时按浏览器本地时间给文件名追加 YYYYMMDD_HHmm 后缀。 */
 function stampPoolDownloadName(name, now) {
   const date = now instanceof Date ? now : new Date();
   const pad = (value) => String(value).padStart(2, "0");
@@ -3021,8 +3021,7 @@ function stampPoolDownloadName(name, now) {
     pad(date.getDate()) +
     "_" +
     pad(date.getHours()) +
-    pad(date.getMinutes()) +
-    pad(date.getSeconds());
+    pad(date.getMinutes());
   const dot = String(name).lastIndexOf(".");
   return dot > 0
     ? `${name.slice(0, dot)}_${stamp}${name.slice(dot)}`
