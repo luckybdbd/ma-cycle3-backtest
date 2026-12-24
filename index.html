@@ -113,7 +113,7 @@
       <div class="hero-account">
         <div class="account-head">
           <span>模拟组合权益</span>
-          <span class="research-badge">评分 ≥ 0.30 · 模拟回测</span>
+          <span class="research-badge">三合一 N＋F＋E40 · 模拟回测</span>
         </div>
         <div class="account-value" id="accountValue">—</div>
         <div class="account-bottom">
@@ -474,7 +474,7 @@
             <div class="trade-rule-panel-head">
               <div>
                 <span class="rule-kicker">买入</span>
-                <h3>八项条件全部满足，才进入<span class="text-cyan">尾盘买入</span>候选</h3>
+                <h3>核心买入条件＋差反转过滤，全部通过才进入<span class="text-cyan">尾盘买入</span>候选</h3>
               </div>
             </div>
             <div class="trade-rule-list buy-rule-list">
@@ -563,13 +563,13 @@
                   <div class="buy-rule-card-head">
                     <span class="rule-index">07</span>
                     <span class="rule-title">
-                    <strong class="rule-heading">综合评分 ≥ 0.30</strong>
-                      <span class="rule-tag">风险下限</span>
+                    <strong class="rule-heading">综合评分仅用于排序（取消0.30门槛）</strong>
+                      <span class="rule-tag">排序依据</span>
                     </span>
                   </div>
                   <div class="rule-copy buy-rule-detail">
-                    <p><b>定义：</b>20% 分组多占比 + 20% 量比 + 60% 推演后间距。</p>
-                    <p><b>说明：</b>评分低于 0.30 不买入，达标后按评分排序并分配仓位。</p>
+                    <p><b>定义：</b>20% 分组多占比 + 20% 量比 + 60% 推演后间距（三合一沿用原权重）。</p>
+                    <p><b>说明：</b>不设最低评分门槛（评分≥0）；评分只用于排序和仓位分配。
                   </div>
                 </article>
                 <article class="buy-rule-card">
@@ -586,6 +586,19 @@
                   </div>
                 </article>
               </div>
+              <article class="buy-rule-card">
+                <div class="buy-rule-card-head">
+                  <span class="rule-index">09</span>
+                  <span class="rule-title">
+                    <strong class="rule-heading">差反转过滤F：扩散率大升但多占比不确认不买</strong>
+                    <span class="rule-tag">反转质量</span>
+                  </span>
+                </div>
+                <div class="rule-copy buy-rule-detail">
+                  <p><b>定义：</b>判定分组当日扩散率（多＋空转多）较前日上升≥30个百分点，同时多占比（多÷有效只数）较前日上升≤5个百分点，当天不买该组全部候选。</p>
+                  <p><b>说明：</b>扩散率大升但多占比几乎没跟上，说明修复停留在“空转多”、确认不足；该过滤只做减法，不改变评分和仓位。</p>
+                </div>
+              </article>
             </div>
             <p class="rule-footnote">尾盘买入可避免盘中分时波动扰乱心态，并以接近收盘的完整信息消除当天不确定性。<br>本策略样本范围包含：AI 硬件（PCB、CPO、光上游、半导体芯片、半导体设备、半导体上游、MLCC、存储、AIDC），以及算力、网络安全、AI 应用、机器人、药、互金证券、电力、电网设备、储能、固态锂电、商业航天。<br>黄金白银、金属矿业、军工板块因受外围消息影响较大，均仅作为观察组。会出现在全部信号里，不参与量化买入。其余板块偏小暂不进入量化池。</p>
           </article>
@@ -594,7 +607,7 @@
             <div class="trade-rule-panel-head">
               <div>
                 <span class="rule-kicker">卖出</span>
-                <h3>八条离场规则，兼顾收益与回撤</h3>
+                <h3>九条离场规则，兼顾收益与回撤（含E40）</h3>
               </div>
             </div>
             <div class="trade-rule-list buy-rule-list sell-rule-list">
@@ -710,8 +723,21 @@
                   </div>
                 </article>
               </div>
+              <article class="buy-rule-card">
+                <div class="buy-rule-card-head">
+                  <span class="rule-index">09</span>
+                  <span class="rule-title">
+                    <strong class="rule-heading">E40：多占比≥40%锚定涨跌涨第二涨日清仓</strong>
+                    <span class="rule-tag">趋势退出</span>
+                  </span>
+                </div>
+                <div class="rule-copy buy-rule-detail">
+                  <p><b>定义：</b>持仓期间判定分组多占比首次达到或超过40%的当天，若该股收涨（收盘＞前收）则算第一涨日；下一交易日收跌、再下一交易日收涨，则在第二个涨日按收盘价清仓。</p>
+                  <p><b>说明：</b>达到阈值当天必须收涨才计入；随后必须紧接着出现“跌→涨”。其他原离场规则更早触发时优先执行；同日同价只影响卖出原因归类。</p>
+                </div>
+              </article>
             </div>
-            <p class="rule-footnote">01 为盘中止损，02～08 均在收盘确认。若 02～08 同日触发，统一按同一收盘价退出；若盘中 -8% 与任何收盘信号重叠，-8% 按实际止损成交。</p>
+            <p class="rule-footnote">01 为盘中止损，02～09 均在收盘确认（09为新增E40）。若同日多条收盘规则触发，统一按同一收盘价退出；若盘中 -8% 与任何收盘信号重叠，-8% 按实际止损成交。</p>
           </article>
 
           <article class="panel trade-rule-panel allocation-rule-panel">
@@ -788,7 +814,7 @@
               <p>推演次日平盘，重新计算 MA5 / MA10；数值越大，推演后的多头间隔越充分。</p>
             </div>
           </div>
-          <small class="score-rule-note">三个原始指标先转为分位排名，再按权重合成；三项均按数值越大分位越高。综合评分达到 0.30 才进入买入筛选。其他硬条件和持仓上限仍有效。</small>
+          <small class="score-rule-note">三个原始指标先转为分位排名，再按权重合成；三项均按数值越大分位越高。不设最低评分门槛（评分≥0）；综合评分仅用于候选排序和仓位分配，其他硬条件和持仓限制仍有效。</small>
         </article>
       </section>
 
