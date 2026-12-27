@@ -319,8 +319,7 @@ function marketDisplayState(clock = shanghaiClock()) {
 function shouldUseLiveSignals(live) {
   if (
     !live ||
-    !live.available ||
-    !["scanning", "closed"].includes(String(live.status || "")) ||
+        !["scanning", "closed"].includes(String(live.status || "")) ||
     !Array.isArray(live.signals) ||
     !live.marketDate
   ) {
@@ -333,6 +332,10 @@ function shouldUseLiveSignals(live) {
   const formalIsOfficialClose =
     formalGeneratedAt.slice(0, 10) === live.marketDate &&
     formalGeneratedClock >= "15:05";
+  // 盘后快照若比静态正式数据更新，优先展示快照。即使 available=false，closed 快照仍是有效的当日结果。
+  if (String(live.marketDate) > formalDate && String(live.status) === "closed") {
+    return true;
+  }
   if (formalDate === live.marketDate && formalIsOfficialClose) {
     // 收盘正式数据一旦生成，就始终覆盖同一交易日最后一份盘中快照，
     // 即使监控随后又被手动启动，也不能把持仓状态回退到盘中。
@@ -3039,3 +3042,4 @@ document.addEventListener(
   },
   true,
 );
+
