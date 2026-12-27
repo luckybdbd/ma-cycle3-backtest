@@ -548,19 +548,6 @@
                   <div class="buy-rule-card-head">
                     <span class="rule-index">06</span>
                     <span class="rule-title">
-                      <strong class="rule-heading">多占比40%后的涨跌涨第二涨日清仓</strong>
-                      <span class="rule-tag">趋势确认离场</span>
-                    </span>
-                  </div>
-                  <div class="rule-copy buy-rule-detail">
-                    <p><b>定义：</b>从买入当天起，找到所属判定分组首次多占比达到 40% 的交易日。该日收涨、次日收跌、再下一日收涨时，在第二个涨日收盘清仓。</p>
-                    <p><b>说明：</b>达到日可以是买入当天；首次达标日不收涨或后续未形成完整“涨→跌→涨”时，规则失效，不重新寻找锚点。</p>
-                  </div>
-                </article>
-                <article class="buy-rule-card">
-                  <div class="buy-rule-card-head">
-                    <span class="rule-index">07</span>
-                    <span class="rule-title">
                       <strong class="rule-heading">判定分组多占比 10%～85%</strong>
                       <span class="rule-tag">板块共振 / 拥挤上限</span>
                     </span>
@@ -582,7 +569,7 @@
                   </div>
                   <div class="rule-copy buy-rule-detail">
                     <p><b>定义：</b>40% 分组多占比 + 20% 量比 + 40% 推演后间距（正式权重）。</p>
-                    <p><b>说明：</b>不设最低评分门槛（评分≥0）；评分只用于排序和仓位分配。
+                    <p><b>说明：</b>不设最低评分门槛（评分≥0）；评分只用于排序和仓位分配。</p>
                   </div>
                 </article>
                 <article class="buy-rule-card">
@@ -711,7 +698,7 @@
               <div class="buy-rule-pair">
                 <article class="buy-rule-card">
                   <div class="buy-rule-card-head">
-                    <span class="rule-index">08</span>
+                    <span class="rule-index">07</span>
                     <span class="rule-title">
                       <strong class="rule-heading">分档 MA5 离场</strong>
                       <span class="rule-tag">均线离场</span>
@@ -736,15 +723,28 @@
                   </div>
                 </article>
               </div>
+                <article class="buy-rule-card">
+                  <div class="buy-rule-card-head">
+                    <span class="rule-index">09</span>
+                    <span class="rule-title">
+                      <strong class="rule-heading">多占比40%后的涨跌涨第二涨日清仓</strong>
+                      <span class="rule-tag">趋势确认离场</span>
+                    </span>
+                  </div>
+                  <div class="rule-copy buy-rule-detail">
+                    <p><b>定义：</b>从买入当天起，找到所属判定分组首次多占比达到 40% 的交易日。该日收涨、次日收跌、再下一日收涨时，在第二个涨日收盘清仓。</p>
+                    <p><b>说明：</b>达到日可以是买入当天；首次达标日不收涨或后续未形成完整“涨→跌→涨”时，规则失效，不重新寻找锚点。</p>
+                  </div>
+                </article>
             </div>
-            <p class="rule-footnote">01 为盘中止损，02～09 均在收盘确认。若 02～08 同日触发，统一按同一收盘价退出；若盘中 -6% 与任何收盘信号重叠，-6% 按实际止损成交。</p>
+            <p class="rule-footnote">01 为盘中止损，02～09 均在收盘确认。若 02～09 同日触发，统一按同一收盘价退出；若盘中 -6% 与任何收盘信号重叠，-6% 按实际止损成交。</p>
           </article>
 
           <article class="panel trade-rule-panel allocation-rule-panel">
             <div class="trade-rule-panel-head">
               <div>
                 <span class="rule-kicker">仓位</span>
-                <h3>先满足硬条件，再按分组和资金池分配</h3>
+                <h3>先满足硬条件，再按全局评分集中分配</h3>
               </div>
             </div>
             <div class="allocation-rule-grid">
