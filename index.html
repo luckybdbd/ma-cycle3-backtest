@@ -17,7 +17,7 @@
   </script>
   <title>5破10推演量化策略 · 回测面板</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307111d'/%3E%3Cpath d='M14 45V29l9-8 9 8v16M35 45V19l8 7 7-7v26' fill='none' stroke='%2348e1d1' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="assets/app.css?v=d01c56e6232e">
+  <link rel="stylesheet" href="assets/app.css?v=4a19012412df">
 </head>
 <body>
   <div class="loading-screen" id="loadingScreen">
@@ -587,13 +587,14 @@
               </article>
             </div>
             <p class="rule-footnote">尾盘买入可避免盘中分时波动扰乱心态，并以接近收盘的完整信息消除当天不确定性。<br>本策略样本范围包含：AI 硬件（PCB、CPO、光上游、半导体芯片、半导体设备、半导体上游、MLCC、存储、AIDC），以及算力、网络安全、AI 应用、机器人、药、互金证券、电力、电网设备、储能、固态锂电、商业航天。<br>黄金白银、金属矿业、军工板块因受外围消息影响较大，均仅作为观察组。会出现在全部信号里，不参与量化买入。其余板块偏小暂不进入量化池。</p>
+            </div>
           </article>
 
           <article class="panel trade-rule-panel sell-rule-panel">
             <div class="trade-rule-panel-head">
               <div>
                 <span class="rule-kicker">卖出</span>
-                <h3>九条离场规则，兼顾收益与回撤</h3>
+                <h3>八条离场规则，兼顾收益与回撤</h3>
               </div>
             </div>
             <div class="trade-rule-list buy-rule-list sell-rule-list">
@@ -681,7 +682,7 @@
                   </div>
                 </article>
               </div>
-              <div class="buy-rule-pair">
+              <div class="buy-rule-pair sell-rule-single">
                 <article class="buy-rule-card">
                   <div class="buy-rule-card-head">
                     <span class="rule-index">07</span>
@@ -695,23 +696,10 @@
                     <p><b>说明：</b>盈利达到 3% 后收紧保护线，兼顾早期止损和趋势延续。</p>
                   </div>
                 </article>
-                <article class="buy-rule-card">
-                  <div class="buy-rule-card-head">
-                    <span class="rule-index">08</span>
-                    <span class="rule-title">
-                      <strong class="rule-heading">指数多转空AI硬件强平</strong>
-                      <span class="rule-tag">指数风控</span>
-                    </span>
-                  </div>
-                  <div class="rule-copy buy-rule-detail">
-                    <p><b>定义：</b>上证指数进入多转空且收盘跌破自身 MA5 时，AI 硬件剩余仓位当日按收盘价强制清仓；仍在 MA5 上方则不强平。</p>
-                    <p><b>说明：</b>AI 硬件高波动且与指数强关联。多转空并跌破 MA5 后，先退出以避免一次趋势转弱拖成深度回撤。</p>
-                  </div>
-                </article>
               </div>
                 <article class="buy-rule-card">
                   <div class="buy-rule-card-head">
-                    <span class="rule-index">09</span>
+                    <span class="rule-index">08</span>
                     <span class="rule-title">
                       <strong class="rule-heading">多占比40%后的涨跌涨第二涨日清仓</strong>
                       <span class="rule-tag">分歧修复离场</span>
@@ -723,7 +711,7 @@
                   </div>
                 </article>
             </div>
-            <p class="rule-footnote">01 为盘中止损，02～09 均在收盘确认。若 02～09 同日触发，统一按同一收盘价退出；若盘中 -6% 与任何收盘信号重叠，-6% 按实际止损成交。</p>
+            <p class="rule-footnote">01 为盘中止损，02～08 均在收盘确认。若 02～08 同日触发，统一按同一收盘价退出；若盘中 -6% 与任何收盘信号重叠，-6% 按实际止损成交。</p>
           </article>
 
           <article class="panel trade-rule-panel allocation-rule-panel">
@@ -1049,6 +1037,6 @@
 
   <div class="toast" id="toast"></div>
   <script src="assets/echarts.min.js"></script>
-  <script src="assets/app.js?v=d01c56e6232e"></script>
+  <script src="assets/app.js?v=4a19012412df"></script>
 </body>
 </html>

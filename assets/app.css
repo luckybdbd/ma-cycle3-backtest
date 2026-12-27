@@ -2955,6 +2955,14 @@ main {
   line-height: 1.65;
 }
 
+/* 样本范围说明作为规则网格的合并行：横跨买入规则全部列，占满面板宽度。 */
+.buy-rule-list > .rule-footnote {
+  grid-column: 1 / -1;
+  width: 100%;
+  border-top: 1px solid rgba(131, 173, 207, 0.14);
+  background: rgba(131, 173, 207, 0.035);
+}
+
 .sell-rule-panel .trade-rule-item {
   background: linear-gradient(90deg, rgba(32, 201, 140, 0.018), transparent 52%);
 }
