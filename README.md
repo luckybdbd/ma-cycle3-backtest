@@ -6,7 +6,7 @@ Signal: cycle-3 first appearance, projected next-day 5/10 cross, projected
 5/10 gap expansion of at least 1 percentage point, an at-least-1% breakout
 above the prior two daily highs, group breadth of at least 10%, and a composite
 score of at least 0. The score is used for global ranking and position sizing.
-F filter: if group diffusion rises by at least 30 percentage points while group
+Breadth quality filter: if group diffusion rises by at least 30 percentage points while group
 many ratio rises by no more than 5 percentage points, that group is skipped that day.
 
 Exit: AI hardware is cleared at the close when the Shanghai Composite enters
@@ -20,7 +20,7 @@ two consecutive trading days, the position exits at that day's close. A -6% stop
 intraday from the next trading day. If MFE remains below 2% after the second
 trading day, the position exits at that close.
 
-E40 exits at the close of the second up day after the first group many ratio
+When group breadth first reaches 40%, the up-down-up rule exits at the close of the second up day after the first group many ratio
 reading at or above 40% forms an up-down-up pattern. The first qualifying day
 is the only anchor.
 

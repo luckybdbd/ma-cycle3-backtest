@@ -548,7 +548,7 @@
                   <div class="buy-rule-card-head">
                     <span class="rule-index">06</span>
                     <span class="rule-title">
-                      <strong class="rule-heading">E40：涨跌涨第二涨日清仓</strong>
+                      <strong class="rule-heading">多占比40%后的涨跌涨第二涨日清仓</strong>
                       <span class="rule-tag">趋势确认离场</span>
                     </span>
                   </div>
@@ -581,7 +581,7 @@
                     </span>
                   </div>
                   <div class="rule-copy buy-rule-detail">
-                    <p><b>定义：</b>20% 分组多占比 + 20% 量比 + 60% 推演后间距（沿用原权重）。</p>
+                    <p><b>定义：</b>40% 分组多占比 + 20% 量比 + 40% 推演后间距（正式权重）。</p>
                     <p><b>说明：</b>不设最低评分门槛（评分≥0）；评分只用于排序和仓位分配。
                   </div>
                 </article>
@@ -603,7 +603,7 @@
                 <div class="buy-rule-card-head">
                   <span class="rule-index">09</span>
                   <span class="rule-title">
-                    <strong class="rule-heading">差反转过滤F：扩散率大升但多占比不确认不买</strong>
+                    <strong class="rule-heading">差反转过滤：扩散率大升但多占比不确认不买</strong>
                     <span class="rule-tag">反转质量</span>
                   </span>
                 </div>
@@ -620,7 +620,7 @@
             <div class="trade-rule-panel-head">
               <div>
                 <span class="rule-kicker">卖出</span>
-                <h3>八条离场规则，兼顾收益与回撤</h3>
+                <h3>九条离场规则，兼顾收益与回撤</h3>
               </div>
             </div>
             <div class="trade-rule-list buy-rule-list sell-rule-list">
@@ -737,7 +737,7 @@
                 </article>
               </div>
             </div>
-            <p class="rule-footnote">01 为盘中止损，02～08 均在收盘确认。若 02～08 同日触发，统一按同一收盘价退出；若盘中 -6% 与任何收盘信号重叠，-6% 按实际止损成交。</p>
+            <p class="rule-footnote">01 为盘中止损，02～09 均在收盘确认。若 02～08 同日触发，统一按同一收盘价退出；若盘中 -6% 与任何收盘信号重叠，-6% 按实际止损成交。</p>
           </article>
 
           <article class="panel trade-rule-panel allocation-rule-panel">
@@ -751,19 +751,12 @@
               <div class="allocation-rule-card">
                 <span class="rule-index">01</span>
                 <div>
-                  <h3>普通分组仓位分配规则</h3>
+                  <h3>全局评分铺仓规则</h3>
                   <ul class="allocation-rule-list">
-                    <li>非AI硬件分组每组最多2只股票、30%总仓位。已有持仓先占额度和名额，剩余额度再给新候选。</li>
-                    <li>总仓位不足时，先按分组多占比从高到低，再按组内综合评分从高到低分配。</li>
-                    <li>新买入单票目标仓位为20%。同一分组有多只候选时：
-                      <ul class="allocation-sub-list">
-                        <li>组内可用额度≥30%，评分第 1 名配 20%，评分第 2 名配 10%；</li>
-                        <li>组内可用额度介于 25%（含）和 30% 之间时，评分第 1 名配 20%，评分第 2 名配全部剩余额度；</li>
-                        <li>组内可用额度介于 20%（含）和 25% 之间时，评分第 1 名和第 2 名平分仓位；</li>
-                        <li>组内可用额度介于 5%（含）和 20% 之间时，只买评分第 1 名，并配全部可用额度；</li>
-                        <li>组内可用额度低于 5% 时不买入。</li>
-                      </ul>
-                    </li>
+                    <li>取消同组数量和单组资金上限，所有合格候选统一按综合评分从高到低配置，单票目标上限30%。</li>
+                    <li>已有持仓先占用实际仓位，新候选只分配剩余仓位，组合总仓位仍受指数目标上限控制。</li>
+                    <li>单票目标仓位按全局评分顺序动态分配，单票最多30%，不再固定为20%或10%。</li>
+                    <li>可用仓位低于5%时不再开新仓，整手规则和指数目标总仓位上限继续执行。</li>
                   </ul>
                 </div>
               </div>
@@ -794,11 +787,11 @@
           <div class="score-formula">
             <span>综合评分</span>
             <span class="score-formula-operator">=</span>
-            <strong>20% 分组多占比分位</strong>
+            <strong>40% 分组多占比分位</strong>
             <b>+</b>
             <strong>20% 量比分位</strong>
             <b>+</b>
-            <strong>60% 推演后 5–10 间距分位</strong>
+            <strong>40% 推演后 5–10 间距分位</strong>
           </div>
           <div class="score-dimension-grid">
             <div class="score-dimension">
@@ -1086,3 +1079,4 @@
   <script src="assets/app.js?v=23ab0d5bfa41"></script>
 </body>
 </html>
+
