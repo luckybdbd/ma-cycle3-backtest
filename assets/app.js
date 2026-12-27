@@ -428,6 +428,14 @@ function applyLiveSignals(live) {
   const seenLiveChangeCodes = new Set();
   const liveChanges = [...liveBuyPreview, ...liveHoldingPreview].filter(
     (row) => {
+      // 收盘快照中的预计卖出已经从当前持仓剔除，不再把它当作盘中持仓变动重复展示。
+      if (
+        live?.status === "closed" &&
+        row?.changeType === "sell" &&
+        row?.isPreview
+      ) {
+        return false;
+      }
       const code = String(row?.code || "");
       if (!code || seenLiveChangeCodes.has(code)) return false;
       seenLiveChangeCodes.add(code);
