@@ -2961,14 +2961,14 @@ main {
 
 .allocation-rule-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 10px;
   padding: 14px;
 }
 
 .allocation-rule-card {
   display: grid;
-  grid-template-columns: 34px minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: 10px;
   padding: 15px 14px;
   border: 1px solid var(--line);
@@ -3729,7 +3729,7 @@ main {
   }
 
   .allocation-rule-card {
-    grid-template-columns: 27px minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
     gap: 9px;
   }
 
