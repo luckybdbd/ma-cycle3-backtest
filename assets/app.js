@@ -1279,7 +1279,7 @@ function scorePositionHtml(score, positionPct, holdingWeightPct) {
         : "未入仓";
   return `
     <span class="price-pair">
-      <strong>${formatNumber(score, 4)}</strong>
+      <strong>${formatScore100(score)}</strong>
       <small>${detail}</small>
     </span>`;
 }
@@ -1290,7 +1290,7 @@ function scoreOnlyHtml(score) {
   }
   return `
     <span class="price-pair">
-      <strong>${formatNumber(score, 4)}</strong>
+      <strong>${formatScore100(score)}</strong>
     </span>`;
 }
 
@@ -2630,7 +2630,7 @@ function openTrade(id) {
       ["清仓股数", `${formatInt(trade.buyQuantity - trade.halfSellQuantity)} 股`],
     ]),
     ["状态", trade.status],
-    ["综合评分", formatNumber(trade.score, 4)],
+    ["综合评分", formatScore100(trade.score)],
   ]);
   openDrawer();
   window.setTimeout(() => renderTradeChart(trade), 90);
@@ -2726,7 +2726,7 @@ function openSignal(code, scope = "changes") {
     ["推演次日 5-10 间距", formatPct(signal.projectedGapPct, true)],
     ["间距增幅", formatPct(signal.gapDeltaPct, true)],
     ["量比", signal.volumeRatio === null || signal.volumeRatio === undefined ? "—" : formatNumber(signal.volumeRatio, 2)],
-    ...(signal.score != null ? [["综合评分", formatNumber(signal.score, 4)]] : []),
+    ...(signal.score != null ? [["综合评分", formatScore100(signal.score)]] : []),
     ["分组多占比", signal.groupManyRatioPct === null || signal.groupManyRatioPct === undefined ? "—" : `${formatNumber(signal.groupManyRatioPct, 2)}%`],
     ["推演次日 MA5", formatPrice(signal.projectedMa5)],
     ["推演次日 MA10", formatPrice(signal.projectedMa10)],
@@ -2975,6 +2975,11 @@ function formatAmount(value) {
 function formatNumber(value, digits = 2) {
   if (value === null || value === undefined || Number.isNaN(Number(value))) return "—";
   return Number(value).toFixed(digits);
+}
+
+function formatScore100(value) {
+  if (value === null || value === undefined || Number.isNaN(Number(value))) return "—";
+  return (Number(value) * 100).toFixed(2);
 }
 
 function formatPrice(value) {
