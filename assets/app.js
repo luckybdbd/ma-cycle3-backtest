@@ -2462,8 +2462,8 @@ function renderExitReasonChart() {
     }
     if (cleanReason.includes("最高价首次下移")) {
       if (
-        cleanReason.includes("持仓收益≤-8%") ||
-        cleanReason.includes("持仓收益触及-8%")
+        cleanReason.includes("持仓收益≤-6%") ||
+        cleanReason.includes("持仓收益触及-6%")
       ) {
         return "最高价下移 · 剩余半仓 −8% 止损";
       }
@@ -2479,8 +2479,8 @@ function renderExitReasonChart() {
       return "最高价下移 · 剩余半仓跌破 MA5";
     }
     if (
-      cleanReason.includes("持仓收益≤-8%") ||
-      cleanReason.includes("持仓收益触及-8%")
+      cleanReason.includes("持仓收益≤-6%") ||
+      cleanReason.includes("持仓收益触及-6%")
     ) {
       return "−8% 强制止损";
     }
