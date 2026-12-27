@@ -2439,7 +2439,7 @@ function renderExitReasonChart() {
     const cleanReason = String(reason)
       .replace("持仓收益>0%且", "")
       .replace("持仓收益＞0%且", "");
-    if (cleanReason.includes("低开")) return "−6% 强制止损（低开）";
+    if (cleanReason.includes("低开")) return "−8% 强制止损（低开）";
     if (cleanReason.includes("MFE")) return "前2日 MFE<2% 提前退出";
     if (cleanReason.includes("MAE连续")) {
       if (cleanReason.includes("同日原卖出规则")) {
@@ -2472,10 +2472,10 @@ function renderExitReasonChart() {
     }
     if (cleanReason.includes("最高价首次下移")) {
       if (
-        cleanReason.includes("持仓收益≤-6%") ||
-        cleanReason.includes("持仓收益触及-6%")
+        cleanReason.includes("持仓收益≤-8%") ||
+        cleanReason.includes("持仓收益触及-8%")
       ) {
-        return "最高价下移 · 剩余半仓 −6% 止损";
+        return "最高价下移 · 剩余半仓 −8% 止损";
       }
       if (cleanReason.includes("同日原卖出规则")) {
         return "最高价下移 · 同日跌破 MA5 清仓";
@@ -2489,10 +2489,10 @@ function renderExitReasonChart() {
       return "最高价下移 · 剩余半仓跌破 MA5";
     }
     if (
-      cleanReason.includes("持仓收益≤-6%") ||
-      cleanReason.includes("持仓收益触及-6%")
+      cleanReason.includes("持仓收益≤-8%") ||
+      cleanReason.includes("持仓收益触及-8%")
     ) {
-      return "−6% 强制止损";
+      return "−8% 强制止损";
     }
     if (cleanReason === "跌破MA5") return "跌破 MA5";
     return cleanReason;

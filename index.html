@@ -17,7 +17,7 @@
   </script>
   <title>5破10推演量化策略 · 回测面板</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307111d'/%3E%3Cpath d='M14 45V29l9-8 9 8v16M35 45V19l8 7 7-7v26' fill='none' stroke='%2348e1d1' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="assets/app.css?v=5c6fff5a68d1">
+  <link rel="stylesheet" href="assets/app.css?v=a45b12130c54">
 </head>
 <body>
   <div class="loading-screen" id="loadingScreen">
@@ -603,12 +603,12 @@
                   <div class="buy-rule-card-head">
                     <span class="rule-index">01</span>
                     <span class="rule-title">
-                      <strong class="rule-heading">持仓收益触及 -6% 强制止损</strong>
+                      <strong class="rule-heading">持仓收益触及 -8% 强制止损</strong>
                       <span class="rule-tag">盘中止损</span>
                     </span>
                   </div>
                   <div class="rule-copy buy-rule-detail">
-                    <p><b>定义：</b>从买入后的下一交易日起，盘中最低价触及持仓收益 -6% 即止损；跳空低开至止损价下方时按开盘价卖出。</p>
+                    <p><b>定义：</b>从买入后的下一交易日起，盘中最低价触及持仓收益 -8% 即止损；跳空低开至止损价下方时按开盘价卖出。</p>
                     <p><b>说明：</b>这是唯一的盘中强制成交规则，用于控制单笔最大回撤。极端情况下通过条件单或竞价挂跌停保证止损成功。</p>
                   </div>
                 </article>
@@ -711,7 +711,7 @@
                 </article>
               </div>
             </div>
-            <p class="rule-footnote">01 为盘中止损，02～08 均在收盘确认。若 02～08 同日触发，统一按同一收盘价退出；若盘中 -6% 与任何收盘信号重叠，-6% 按实际止损成交。</p>
+            <p class="rule-footnote">01 为盘中止损，02～08 均在收盘确认。若 02～08 同日触发，统一按同一收盘价退出；若盘中 -8% 与任何收盘信号重叠，-8% 按实际止损成交。</p>
           </article>
 
           <article class="panel trade-rule-panel allocation-rule-panel">
@@ -1037,6 +1037,6 @@
 
   <div class="toast" id="toast"></div>
   <script src="assets/echarts.min.js"></script>
-  <script src="assets/app.js?v=5c6fff5a68d1"></script>
+  <script src="assets/app.js?v=a45b12130c54"></script>
 </body>
 </html>
