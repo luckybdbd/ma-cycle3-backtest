@@ -2983,6 +2983,44 @@ main {
     rgba(4, 13, 22, 0.30);
 }
 
+.allocation-rule-card.is-inactive {
+  border-style: dashed;
+  border-color: rgba(246, 185, 75, 0.42);
+}
+
+.allocation-rule-card.is-inactive .rule-index,
+.allocation-rule-card.is-inactive .allocation-rule-list > li:not(.allocation-inactive-note) {
+  opacity: 0.62;
+}
+
+.rule-status-tag {
+  display: inline-block;
+  margin-left: 5px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--amber-soft);
+  color: var(--amber);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.5;
+  vertical-align: 1px;
+  white-space: nowrap;
+}
+
+.allocation-rule-card.is-inactive .allocation-rule-list > li.allocation-inactive-note {
+  margin-bottom: 2px;
+  padding: 8px 10px;
+  border: 1px solid rgba(246, 185, 75, 0.28);
+  border-radius: 7px;
+  background: var(--amber-soft);
+  color: var(--amber);
+  font-weight: 600;
+}
+
+.allocation-rule-card.is-inactive .allocation-rule-list > li.allocation-inactive-note::before {
+  display: none;
+}
+
 .sell-priority-section {
   background: transparent;
 }

@@ -17,7 +17,7 @@
   </script>
   <title>5破10推演量化策略 · 回测面板</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307111d'/%3E%3Cpath d='M14 45V29l9-8 9 8v16M35 45V19l8 7 7-7v26' fill='none' stroke='%2348e1d1' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="assets/app.css?v=23ab0d5bfa41">
+  <link rel="stylesheet" href="assets/app.css?v=14e943d5cd80">
 </head>
 <body>
   <div class="loading-screen" id="loadingScreen">
@@ -740,17 +740,19 @@
                   <h3>全局评分铺仓规则</h3>
                   <ul class="allocation-rule-list">
                     <li>取消同组数量和单组资金上限，所有合格候选放入同一池，按综合评分从高到低决定入选先后，单票目标上限30%。</li>
-                    <li>先用指数目标总仓位减去已有持仓实际仓位，得到当日可用仓位。已有持仓不重新分配，新候选只使用这部分余额。</li>
+                    <li>先用指数目标总仓位减去已有持仓的分配权重占用，得到当日可用仓位。占用按入场时的分配权重计算；最高价下移卖半仓后，从减半日起按剩余一半计，不随持仓市值涨跌重估。已有持仓不重新分配，新候选只使用这部分余额。</li>
                     <li>按“可用仓位 ÷ 30%”向上取整确定入选数量，再把可用仓位在入选股票之间等额分配，每只不超过30%。评分决定谁先入选，不按评分高低比例加权仓位。</li>
                     <li>例如可用仓位为53.33%且有两只入选时，两只各分配26.67%；可用仓位为80%且有三只入选时，三只各分配26.67%。可用仓位低于5%时不再开新仓，整手规则继续执行。</li>
                   </ul>
                 </div>
               </div>
-              <div class="allocation-rule-card ai-allocation-card">
+              <div class="allocation-rule-card ai-allocation-card is-inactive">
                 <span class="rule-index">02</span>
                 <div>
-                  <h3>AI 硬件仓位特殊规则</h3>
+                  <h3>AI 硬件仓位特殊规则 <span class="rule-status-tag">当前未启用</span></h3>
                   <ul class="allocation-rule-list">
+                    <li class="allocation-inactive-note"><b>当前正式不生效：</b>现行启用全局评分铺仓，所有合格候选（含AI硬件）统一按综合评分排序、等额分配；AI硬件资金池上限、池内优先排序、同组最多2只均未参与当前仓位分配。</li>
+                    <li>以下为旧分组分配模式的保留说明，仅作历史口径对照：</li>
                     <li>仓位按上证指数阶段变化：空 30%；空转多 1/2/3 为 30%/60%/60%；多 80%；多转空 1/2/3 全部 0%。</li>
                     <li>空和空转多1都设为30%，是因为买入条件包含分组多占比≥10%等约束作为保障，策略经常能以较低成本提前布局AI硬件的反弹或反转。</li>
                     <li>这里的百分比是 AI 硬件资金池的合计上限，不是每个AI子分组各自的上限。已有 AI 硬件持仓先占用池内额度，剩余额度再分配给新候选。池内候选按判定分组多占比从高到低、组内综合评分从高到低排序，同一判定分组最多持有 2 只。</li>
@@ -1062,10 +1064,9 @@
 
   <div class="toast" id="toast"></div>
   <script src="assets/echarts.min.js"></script>
-  <script src="assets/app.js?v=23ab0d5bfa41"></script>
+  <script src="assets/app.js?v=14e943d5cd80"></script>
 </body>
 </html>
-
 
 
 
