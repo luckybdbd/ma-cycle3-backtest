@@ -62,7 +62,6 @@ const THEME_STORAGE_KEY = "ma-cycle3-theme";
 
 const FONT_MONO = '"Cascadia Code","Consolas",monospace';
 const FONT_SANS = '"Microsoft YaHei UI","PingFang SC",sans-serif';
-const MAX_POSITIONS_PER_GROUP = 2;
 const POSITION_STAGE_TARGETS = {
   "空": 30,
   "空转多1": 30,
@@ -934,7 +933,7 @@ function populatePositionRules() {
         <tr>
           <td><strong>${escapeHtml(group.name)}</strong></td>
           <td class="num">${formatNumber(group.currentWeight, 1)}%</td>
-          <td class="num">${formatInt(group.currentNames.length)} / ${MAX_POSITIONS_PER_GROUP}</td>
+          <td class="num">${formatInt(group.currentNames.length)}只</td>
         </tr>`
     );
   setText(
@@ -3050,4 +3049,3 @@ document.addEventListener(
   },
   true,
 );
-
