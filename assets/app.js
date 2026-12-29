@@ -380,17 +380,19 @@ function isObservationSignal(row) {
 
 function sortSignalRows(rows) {
   return [...(rows || [])].sort((a, b) => {
-    const observationRankA = isObservationSignal(a) ? 1 : 0;
-    const observationRankB = isObservationSignal(b) ? 1 : 0;
-    if (observationRankA !== observationRankB) {
-      return observationRankA - observationRankB;
-    }
-
+    // Display-only ordering: group breadth descending, then score descending.
+    // This does not change official global-score ranking or allocation.
     const ratioA = Number(a.groupManyRatioPct);
     const ratioB = Number(b.groupManyRatioPct);
     const safeRatioA = Number.isFinite(ratioA) ? ratioA : Number.NEGATIVE_INFINITY;
     const safeRatioB = Number.isFinite(ratioB) ? ratioB : Number.NEGATIVE_INFINITY;
     if (safeRatioA !== safeRatioB) return safeRatioB - safeRatioA;
+
+    const scoreA = Number(a.score);
+    const scoreB = Number(b.score);
+    const safeScoreA = Number.isFinite(scoreA) ? scoreA : Number.NEGATIVE_INFINITY;
+    const safeScoreB = Number.isFinite(scoreB) ? scoreB : Number.NEGATIVE_INFINITY;
+    if (safeScoreA !== safeScoreB) return safeScoreB - safeScoreA;
 
     const groupA = String(a.group || "");
     const groupB = String(b.group || "");
@@ -398,12 +400,6 @@ function sortSignalRows(rows) {
     const rankB = SIGNAL_GROUP_ORDER.get(groupB) ?? Number.MAX_SAFE_INTEGER;
     if (rankA !== rankB) return rankA - rankB;
     if (groupA !== groupB) return groupA.localeCompare(groupB, "zh-CN");
-
-    const scoreA = Number(a.score);
-    const scoreB = Number(b.score);
-    const safeScoreA = Number.isFinite(scoreA) ? scoreA : Number.NEGATIVE_INFINITY;
-    const safeScoreB = Number.isFinite(scoreB) ? scoreB : Number.NEGATIVE_INFINITY;
-    if (safeScoreA !== safeScoreB) return safeScoreB - safeScoreA;
     return String(a.code || "").localeCompare(String(b.code || ""));
   });
 }
@@ -1002,8 +998,11 @@ function candidateRowHtml(
     !row.isHolding &&
     passesNonPositionSignalChecks(row) &&
     isOnlyGroupCapReason(row.reason);
+  const observationOnly = !isHolding && isObservationSignal(row);
   const statusClass =
-    row.intradayJumpToMany
+    observationOnly
+      ? "skip"
+      : row.intradayJumpToMany
       ? "jump"
       : limitUpBlocked
       ? "limit-up"
@@ -1017,7 +1016,9 @@ function candidateRowHtml(
           ? "hold"
           : "skip";
   const statusText =
-    row.intradayJumpToMany
+    observationOnly
+      ? "非策略买入分组仅观察"
+      : row.intradayJumpToMany
       ? row.reason || "盘中直接跳级转多"
       : limitUpBlocked
       ? "涨停无法买进"
